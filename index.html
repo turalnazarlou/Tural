@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>Tural Nazarlou — Designer &amp; Creative Developer</title>
+    <meta
+      name="description"
+      content="Tural Nazarlou is an independent designer and creative developer in Copenhagen, crafting brands and digital experiences where type, motion, and code move as one."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Tural Nazarlou — Designer &amp; Creative Developer" />
+    <meta
+      property="og:description"
+      content="Independent designer and creative developer in Copenhagen. Selected work, case studies, and a live playground."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var theme = 'dark';
+        try {
+          var saved = localStorage.getItem('mv-theme');
+          if (saved === 'light' || saved === 'dark') theme = saved;
+          else if (window.matchMedia('(prefers-color-scheme: light)').matches) theme = 'light';
+          if (localStorage.getItem('mv-mono') === '1') root.classList.add('is-mono');
+        } catch (error) {}
+        root.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#app">Skip to content</a>
+
+    <div id="background" class="background" aria-hidden="true">
+      <canvas id="grain-canvas"></canvas>
+    </div>
+
+    <div class="mask mask--top" aria-hidden="true"></div>
+    <div class="mask mask--bottom" aria-hidden="true"></div>
+
+    <div id="preview-layer" class="preview-layer" aria-hidden="true"></div>
+
+    <div class="frame" aria-hidden="true">
+      <span class="frame__line frame__line--left"></span>
+      <span class="frame__line frame__line--right"></span>
+      <span class="frame__line frame__line--top"></span>
+      <span class="frame__line frame__line--bottom"></span>
+    </div>
+
+    <div class="page-meta" aria-hidden="true">
+      <span data-meta-index>01 / 05</span>
+      <span class="page-meta__clock">CPH <span data-clock>00:00:00</span></span>
+    </div>
+
+    <header class="site-header">
+      <a class="site-header__title" href="/" aria-label="Tural Nazarlou — home">Tural Nazarlou</a>
+      <p class="site-header__label">Designer &amp; Creative Developer</p>
+      <nav class="site-nav" aria-label="Primary">
+        <ol>
+          <li>
+            <span class="site-nav__dot" aria-hidden="true"></span>
+            <a href="/">Home</a>
+          </li>
+          <li>
+            <span class="site-nav__dot" aria-hidden="true"></span>
+            <a href="/work">Work</a>
+          </li>
+          <li>
+            <span class="site-nav__dot" aria-hidden="true"></span>
+            <a href="/about">About</a>
+          </li>
+          <li>
+            <span class="site-nav__dot" aria-hidden="true"></span>
+            <a href="/lab">Lab</a>
+          </li>
+          <li>
+            <span class="site-nav__dot" aria-hidden="true"></span>
+            <a href="/contact">Contact</a>
+          </li>
+        </ol>
+      </nav>
+    </header>
+
+    <div class="theme" role="group" aria-label="Display settings">
+      <div class="theme__group" role="group" aria-label="Color theme">
+        <button
+          type="button"
+          class="theme__btn"
+          data-theme-set="light"
+          aria-pressed="false"
+          aria-keyshortcuts="T"
+          title="Light theme"
+        >
+          <span class="theme__box" aria-hidden="true"></span>Light
+        </button>
+        <button
+          type="button"
+          class="theme__btn"
+          data-theme-set="dark"
+          aria-pressed="true"
+          aria-keyshortcuts="T"
+          title="Dark theme"
+        >
+          <span class="theme__box" aria-hidden="true"></span>Dark
+        </button>
+      </div>
+      <button
+        type="button"
+        class="theme__btn"
+        data-mono-toggle
+        aria-pressed="false"
+        aria-keyshortcuts="M"
+        title="Toggle monospaced type"
+      >
+        <span class="theme__box" aria-hidden="true"></span>Monospaced
+      </button>
+    </div>
+
+    <div class="copyright" aria-hidden="true">
+      <p>© 2026 Tural Nazarlou</p>
+    </div>
+
+    <main id="app" class="content" tabindex="-1"></main>
+
+    <div id="cursor" class="cursor" aria-hidden="true">
+      <span class="cursor__ring"></span>
+      <span class="cursor__dot"></span>
+    </div>
+
+    <!-- Loader is kept last in <body> so it paints above everything. -->
+    <div id="loader" class="loader" aria-hidden="true">
+      <div class="loader__center">
+        <div class="loader__title">
+          <span class="loader__name">Tural Nazarlou</span>
+          <span class="loader__label">Portfolio</span>
+        </div>
+        <div class="loader__track"><span class="loader__bar" id="loader-bar"></span></div>
+      </div>
+      <div class="loader__foot">
+        <span>Independent practice — CPH</span>
+        <span><span id="loader-count">00</span>%</span>
+      </div>
+    </div>
+
+    <noscript>
+      <div class="noscript">
+        <p>This portfolio needs JavaScript to render its grain field and pages.</p>
+        <p>Email: <a href="mailto:hello@turalnazarlou.studio">hello@turalnazarlou.studio</a></p>
+      </div>
+    </noscript>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,251 @@
+/* Signal Lab -------------------------------------------------------------- */
+
+.page--lab {
+  display: flex;
+  justify-content: flex-end;
+  padding: calc(var(--pad) * 2 + 92px) calc(var(--pad) * 2) calc(var(--pad) * 2 + 10px);
+}
+
+.lab-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 330px;
+  max-width: 100%;
+  min-height: calc(100svh - (var(--pad) * 4 + 102px));
+}
+
+.lab-head .eyebrow {
+  margin-bottom: 16px;
+}
+
+.lab-title {
+  font-size: clamp(42px, 4.4vw, 60px);
+  font-weight: 200;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+  white-space: nowrap;
+}
+
+html.is-mono .lab-title {
+  font-weight: 300;
+  letter-spacing: -0.065em;
+}
+
+.lab-intro {
+  max-width: 318px;
+  margin-top: 18px;
+  font-size: 11.5px;
+  font-weight: 450;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.lab-block {
+  margin-top: 30px;
+}
+
+.lab-row-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lab-label {
+  font-size: 10px;
+  font-weight: 560;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.lab-hint {
+  font-size: 10px;
+  font-weight: 480;
+  line-height: 1.4;
+  opacity: 0.6;
+}
+
+html.is-mono .lab-label {
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.lab-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.lab-chip {
+  padding: 8px 13px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 560;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 0.3s var(--ease-soft),
+    background-color 0.3s var(--ease-soft),
+    border-color 0.3s var(--ease-soft);
+}
+
+@media (hover: hover) {
+  .lab-chip:hover {
+    border-color: rgba(255, 255, 255, 0.9);
+  }
+}
+
+.lab-chip[aria-pressed='true'] {
+  background-color: #fff;
+  border-color: #fff;
+  color: #0a0a0a;
+}
+
+.lab-sliders {
+  display: flex;
+  flex-direction: column;
+  row-gap: 18px;
+  margin-top: 28px;
+}
+
+.lab-control__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.lab-control label {
+  font-size: 11px;
+  font-weight: 530;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+}
+
+.lab-control output {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  opacity: 0.68;
+}
+
+.lab-control input[type='range'] {
+  --fill: 50%;
+  display: block;
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.lab-control input[type='range']::-webkit-slider-runnable-track {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.95) 0 var(--fill),
+    rgba(255, 255, 255, 0.26) var(--fill) 100%
+  );
+}
+
+.lab-control input[type='range']::-moz-range-track {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.lab-control input[type='range']::-moz-range-progress {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.lab-control input[type='range']::-webkit-slider-thumb {
+  width: 9px;
+  height: 9px;
+  margin-top: -4px;
+  background: #fff;
+  border: 0;
+  border-radius: 0;
+  transition: transform 0.25s var(--ease-out);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.lab-control input[type='range']::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  background: #fff;
+  border: 0;
+  border-radius: 0;
+  transition: transform 0.25s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .lab-control input[type='range']:hover::-webkit-slider-thumb {
+    transform: scale(1.35);
+  }
+
+  .lab-control input[type='range']:hover::-moz-range-thumb {
+    transform: scale(1.35);
+  }
+}
+
+.lab-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin-top: 30px;
+}
+
+.lab-readout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 30px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 9.5px;
+  font-weight: 560;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+html.is-mono .lab-readout {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.lab-readout > span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  opacity: 0.62;
+  white-space: nowrap;
+}
+
+.lab-readout b {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  opacity: 1;
+}
+
+.lab-readout > .lab-live {
+  align-items: center;
+  gap: 7px;
+  opacity: 1;
+}
